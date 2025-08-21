@@ -1,5 +1,12 @@
-.main {
-  height: 10rem;
+.header {
+  height: 5em;
   width: 100vw;
   display: flex;
+  justify-content: center;
+  background-color: var(--background-color);
+  padding: 1rem;
+}
+
+.headline {
+  color: var(--font-color);
 }

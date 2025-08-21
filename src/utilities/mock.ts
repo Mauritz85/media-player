@@ -1,7 +1,7 @@
 import { v4 as generateID } from "uuid";
-import type { SongType } from "./types";
+import type { TrackType } from "./types";
 
-export const songs: SongType[] = [
+export const tracks: TrackType[] = [
   {
     id: generateID(),
     artist: "Abba",
