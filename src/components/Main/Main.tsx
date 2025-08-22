@@ -1,17 +1,13 @@
 import type { ReactElement } from "react";
 import styles from "./style.module.css";
 import { TrackList } from "../TrackList/TrackList";
-import type { TrackType } from "../../utilities/types";
 import { Player } from "../Player/Player";
+import { tracksData } from "../../utilities/mock";
 
-interface MainProps {
-  tracks: TrackType[];
-}
-
-export function Main(tracks: MainProps): ReactElement {
+export function Main(): ReactElement {
   return (
     <main className={styles.main}>
-      <TrackList /> 
+      <TrackList tracks={tracksData} />
       <Player />
     </main>
   );

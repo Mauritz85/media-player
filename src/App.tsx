@@ -1,13 +1,13 @@
 import { Header } from "./components/Header/Header";
 import { Main } from "./components/Main/Main";
-import { tracks } from "./utilities/mock";
+import { PlayerProvider } from "./context/PlayerContext";
 
 function App() {
   return (
-    <>
+    <PlayerProvider>
       <Header />
-      <Main tracks={tracks} />
-    </>
+      <Main />
+    </PlayerProvider>
   );
 }
 

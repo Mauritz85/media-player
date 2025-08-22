@@ -6,17 +6,19 @@
   justify-content: space-around;
   padding: 1rem;
   gap: 1rem;
-  cursor: default
+  cursor: default;
 }
 
 .coverImg {
   height: 20rem;
+  width: 20rem;
 }
 
 .trackInfo {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   gap: 0.3rem;
 
   .titleText {
