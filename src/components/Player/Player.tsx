@@ -19,27 +19,32 @@ export function Player(): ReactElement {
   }
 
   function handleNextClick() {
-    setCurrentTrack(tracks[indexOfCurrentTrack + 1]);
+    const nextIndex = (indexOfCurrentTrack + 1) % tracks.length;
+    setCurrentTrack(tracks[nextIndex]);
   }
 
   function handlePreviousClick() {
-    setCurrentTrack(tracks[indexOfCurrentTrack - 1]);
+    const prevIndex = (indexOfCurrentTrack - 1 + tracks.length) % tracks.length;
+    setCurrentTrack(tracks[prevIndex]);
   }
 
   useEffect(() => {
-    const timeOutId = setTimeout(() => {
-      if (isPlaying && timePlayed < currentTrackDuration) {
-        setTimePlayed(timePlayed + 1);
-      }
+    if (!isPlaying) return;
+
+    const intervalId = setInterval(() => {
+      setTimePlayed((prev) => {
+        if (prev < currentTrackDuration) {
+          return prev + 1;
+        } else {
+          clearInterval(intervalId);
+          setIsPlaying(false);
+          return prev;
+        }
+      });
     }, 1000);
 
-    if (timePlayed >= currentTrackDuration) {
-      setTimePlayed(0);
-      setIsPlaying(false);
-    }
-
-    return () => clearTimeout(timeOutId);
-  }, [timePlayed, isPlaying, currentTrackDuration]);
+    return () => clearInterval(intervalId);
+  }, [isPlaying, currentTrackDuration]);
 
   useEffect(() => {
     if (currentTrack) {
@@ -63,7 +68,7 @@ export function Player(): ReactElement {
           ></div>
         </div>
         <p className={styles.progressText}>
-          {formatTime(currentTrackDuration - timePlayed - 1)}
+          {formatTime(Math.max(currentTrackDuration - timePlayed, 0))}
         </p>
       </section>
       <nav className={styles.controlPanel}>

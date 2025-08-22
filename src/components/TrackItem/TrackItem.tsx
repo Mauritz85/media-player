@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from "react";
+import { type ReactElement } from "react";
 import styles from "./style.module.css";
 import type { TrackType } from "../../utilities/types";
 import { usePlayer } from "../../context/PlayerContext";
@@ -11,7 +11,7 @@ export function TrackItem({ track }: TrackItemProps): ReactElement {
   const { currentTrack, setCurrentTrack, isPlaying, setIsPlaying } =
     usePlayer();
   const isPlayingThisTrack = isPlaying && track.id === currentTrack?.id;
-  
+
   const handleClick = () => {
     setCurrentTrack(track);
     setIsPlaying(true);
